@@ -256,8 +256,9 @@ function theme(name) {
 // Opening and closing: open at the top of the page, a small pill further down
 let from = 0, closing;
 const atTop = () => scrollY < 140;
-function open() { clearTimeout(closing); if (!notch.classList.contains('open')) { from = scrollY; notch.classList.add('open'); } $('full').inert = false; }
-function close() { if (atTop() || notch.contains(document.activeElement) && document.activeElement.matches('input')) return; notch.classList.remove('open'); $('full').inert = true; }
+// const, not function: a function here would replace the browser's own window.open
+const open = () => { clearTimeout(closing); if (!notch.classList.contains('open')) { from = scrollY; notch.classList.add('open'); } $('full').inert = false; };
+const close = () => { if (atTop() || notch.contains(document.activeElement) && document.activeElement.matches('input')) return; notch.classList.remove('open'); $('full').inert = true; };
 addEventListener('scroll', () => { if (atTop()) open(); else if (Math.abs(scrollY - from) > 90) close(); if (atTop()) from = scrollY; }, { passive: true });
 notch.addEventListener('pointerenter', e => e.pointerType === 'mouse' && open());
 notch.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(closing); closing = setTimeout(close, 450); } });

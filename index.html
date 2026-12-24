@@ -307,7 +307,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
     const text = $('msg').value.trim();
     if (!text) { $('msgErr').textContent = 'Write your message first'; $('msg').focus(); return; }
     const first = text.split('\n')[0], title = `${new FormData(e.target).get('kind')}: ${first.length > 70 ? first.slice(0, 69) + '…' : first}`;
-    open('https://github.com/MuhammadDawood149/topedge-website/issues/new?' + new URLSearchParams({ title, body: text }), '_blank', 'noopener');
+    location.href = 'https://github.com/MuhammadDawood149/topedge-website/issues/new?' + new URLSearchParams({ title, body: text }); // same tab: a new one can be blocked
   });
 
   const tick = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
