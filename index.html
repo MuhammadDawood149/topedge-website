@@ -119,7 +119,7 @@ code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--cream)}
 .feed fieldset input:checked+span{background:#2a1417;color:var(--cream)}
 .feed fieldset input:focus-visible+span{outline:3px solid #b3372a;outline-offset:3px}
 .feed textarea{width:100%;font:inherit;color:inherit;padding:14px 16px;border:1.5px solid #2a141759;border-radius:18px;background:#fff;resize:vertical}
-.feed .btn{border:0}.feed .err{color:#a3221a;font-weight:600}.feed .err:empty{display:none}
+.feed .btn{border:0}.feed .err{color:#a3221a;font-weight:600}.feed .ok{color:#17603a;font-weight:600}.feed .err:empty,.feed .ok:empty{display:none}.feed .note a{color:inherit}
 .feed .note{font-size:15px;max-width:60ch}
 footer{background:#0a2120;padding:0 max(5vw,20px) 40px;font-size:15px;color:var(--mist)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;padding-top:26px}
@@ -257,20 +257,21 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
   <div><h2>Tell me what to fix or add</h2><p class="lead">Found a problem, or miss something? It helps decide what comes next.</p></div>
   <form id="feed" novalidate>
     <fieldset><legend>What is it about?</legend>
-      <label><input type="radio" name="kind" value="Idea" checked><span>An idea</span></label>
-      <label><input type="radio" name="kind" value="Problem"><span>A problem</span></label>
-      <label><input type="radio" name="kind" value="Other"><span>Something else</span></label>
+      <label><input type="radio" name="kind" value="An idea" checked><span>An idea</span></label>
+      <label><input type="radio" name="kind" value="A problem"><span>A problem</span></label>
+      <label><input type="radio" name="kind" value="Something else"><span>Something else</span></label>
     </fieldset>
     <label for="msg">Your message</label>
     <textarea id="msg" rows="5" maxlength="1500" aria-describedby="msgErr msgNote"></textarea>
     <p id="msgErr" class="err" role="alert"></p>
-    <button class="btn" type="submit">Continue on GitHub</button>
-    <p id="msgNote" class="note">GitHub opens with your message filled in, and you press Create there. It needs a free GitHub account, and the message is public, so leave out private details.</p>
+    <button class="btn" type="submit">Send</button>
+    <p id="msgOk" class="ok" role="status"></p>
+    <p id="msgNote" class="note">No account needed. Your message goes to me through Google Forms and isn't public. If you'd like an answer, add your email address. You can also <a href="https://github.com/MuhammadDawood149/topedge-website/issues/new">post it publicly on GitHub</a>.</p>
   </form>
 </div></section>
 </main>
 
-<footer><div class="in"><span>TopEdge, made by Muhammad Dawood</span><span>The demo and pictures use sample data. What you enter stays in this tab.</span><a href="#feedback">Feedback</a><a href="#top">Back to top</a></div></footer>
+<footer><div class="in"><span>TopEdge, made by Muhammad Dawood</span><span>The demo and pictures use sample data. What you enter in the demo stays in this tab.</span><a href="#feedback">Feedback</a><a href="#top">Back to top</a></div></footer>
 
 <script>
 {
@@ -300,14 +301,20 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
   document.querySelector('a[href="#new"]').addEventListener('click', () => $('new').open = true);
   openNew();
 
-  // Feedback: the site has no server, so it becomes a ready-filled post on GitHub
-  $('msg').addEventListener('input', () => $('msgErr').textContent = '');
-  $('feed').addEventListener('submit', e => {
+  // Feedback goes to a Google Form, because the site has no server. The form's own page: replace formResponse with viewform
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfSfqvjwANA6A4jKfPpmhMuQIXSg9Uc6NYftXQhP2YLDW9law/formResponse';
+  $('msg').addEventListener('input', () => $('msgErr').textContent = $('msgOk').textContent = '');
+  $('feed').addEventListener('submit', async e => {
     e.preventDefault();
-    const text = $('msg').value.trim();
+    const text = $('msg').value.trim(), send = e.submitter;
     if (!text) { $('msgErr').textContent = 'Write your message first'; $('msg').focus(); return; }
-    const first = text.split('\n')[0], title = `${new FormData(e.target).get('kind')}: ${first.length > 70 ? first.slice(0, 69) + '…' : first}`;
-    location.href = 'https://github.com/MuhammadDawood149/topedge-website/issues/new?' + new URLSearchParams({ title, body: text }); // same tab: a new one can be blocked
+    send.disabled = true;
+    try {
+      await fetch(FORM, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.185471603': new FormData(e.target).get('kind'), 'entry.1560860320': text }) });
+      $('msg').value = '';
+      $('msgOk').textContent = 'Sent. Thank you!';
+    } catch { $('msgErr').textContent = "Couldn't send it. Check your internet connection and try again."; }
+    send.disabled = false;
   });
 
   const tick = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
