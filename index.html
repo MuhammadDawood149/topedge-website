@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopEdge for Windows</title>
+<meta name="description" content="TopEdge adds a notch and a dock to Windows: music, calendar, tasks, a focus timer and more, one glance away. Free to download.">
+<meta property="og:title" content="TopEdge for Windows">
+<meta property="og:description" content="A notch and a dock for your PC. Free to download.">
+<meta name="theme-color" content="#f3a27c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M8 6h16v2a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z' fill='%2334d15b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pine:#0f2c2b;--pine2:#173d3a;--peach:#ffd9b0;--coral:#ef8a68;--green:#3ddc68;--cream:#fff4e6;--mist:#b9d0c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pine);color:var(--cream);font:17px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:21px;font-weight:600;line-height:1.25}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.band{padding:clamp(64px,9vw,120px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:27px;background:var(--green);color:#06210f;font-weight:700;font-size:18px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+
+/* The first screen is a desktop: menu bar, notch, landscape, dock */
+.desk{position:relative;padding-top:364px;min-height:max(100svh,740px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#f3a27c}
+.land{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:absolute;inset:0 0 auto;height:46px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;color:#3b1a1c;font-weight:600;font-size:15px}
+.bar span{display:flex;align-items:center;gap:9px}
+.mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(#111 0 0);position:relative}
+.mark::after{content:"";position:absolute;left:5px;right:5px;top:4px;height:4px;border-radius:0 0 3px 3px;background:var(--green)}
+.hello{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:36px 20px 20px}
+.hello .lead{margin:12px 0 20px}
+.fine{font-size:15px;color:var(--mist);margin-top:14px}
+.dock{position:relative;display:flex;gap:6px;margin:0 16px 22px;padding:8px;border-radius:24px;background:#ffffff26;border:1px solid #ffffff4d;box-shadow:inset 0 1px 0 #ffffff66,0 16px 34px -14px #000a}
+.dock a{display:grid;justify-items:center;gap:3px;width:76px;padding:7px 4px 5px;border-radius:17px;font-size:13px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.dock a:hover{transform:translateY(-6px);background:#ffffff26}
+.dock svg{width:36px;height:36px}
+
+/* Music */
+.music{background:var(--coral);color:#2a1014;overflow:hidden}
+.music .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.shot{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -26px #000b}
+.shot img{width:100%;height:auto}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pick button{min-height:46px;padding:0 20px;border-radius:23px;border:2px solid currentColor;background:none;font-weight:600}
+.pick button[aria-pressed=true]{background:#2a1014;border-color:#2a1014;color:#fff}
+
+/* Day */
+.day .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 36px;margin-top:56px}
+.grid p,.more p{color:var(--mist);margin-top:5px}
+.grid h3{margin-top:20px}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:64px 0 0;padding:34px 0 0;border-top:1px solid #ffffff2b;list-style:none}
+
+/* Dock and widgets */
+.desktop{background:linear-gradient(90deg,#da6f83,#9058d5);color:#fff;padding-bottom:clamp(64px,9vw,110px)}
+.desktop .in{text-align:center}
+.desktop .lead{margin-inline:auto}
+.desktop .real{width:min(900px,100%);height:auto;margin:26px auto 14px;-webkit-mask:linear-gradient(90deg,#0000,#000 4.5%,#000 95.5%,#0000),linear-gradient(#0000,#000 24%,#000 93%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 4.5%,#000 95.5%,#0000) intersect,linear-gradient(#0000,#000 24%,#000 93%,#0000)}
+.wid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;margin-top:26px}
+.wid img{height:clamp(120px,17vw,212px);width:auto}
+
+/* Themes */
+.themes{background:var(--cream);color:#2a1417}
+.themes .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,72px);align-items:center}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:30px}
+.sw button{display:grid;justify-items:start;gap:7px;padding:0;border:0;background:none;font-size:15px;font-weight:500}
+.sw i{width:100%;height:46px;border-radius:14px;box-shadow:inset 0 0 0 1px #0002}
+.sw button[aria-pressed=true] i{outline:3px solid #2a1417;outline-offset:3px}
+.sw button[aria-pressed=true]{font-weight:700}
+
+/* Install */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:54px 0 0;padding:0;list-style:none}
+.pic{height:250px;border-radius:26px;background:var(--pine2);display:grid;place-items:center;overflow:hidden;margin-bottom:22px}
+.steps p{color:var(--mist);margin-top:6px}
+.win{width:min(270px,88%);border-radius:14px;padding:18px;box-shadow:0 20px 36px -16px #000b;font-size:14px;line-height:1.4}
+.win b{display:block;font-size:17px;line-height:1.25;margin-bottom:6px}
+.win .r{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.win .r span{padding:7px 14px;border-radius:16px;background:#fff2;font-weight:600}
+.blue{background:#1857a4;color:#fff}
+.blue .r span{border-radius:3px;background:none;border:2px solid #fff}
+.dark{background:#000;color:#fff}
+.dark .r .go{background:var(--green);color:#06210f}
+.sw2{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:#1b1b1d}
+.sw2::after{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 24px 10px,#fff 7px,#0000 7.5px) var(--green)}
+.need{display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px;margin-top:56px}
+.need p{max-width:52ch;color:var(--mist)}
+
+/* Questions */
+.ask{background:#0a2120}
+.ask .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px clamp(32px,5vw,72px)}
+details{border-bottom:1px solid #ffffff2b}
+summary{padding:20px 40px 20px 0;font-size:19px;font-weight:600;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:28px;width:9px;height:9px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding:0 40px 22px 0;color:var(--mist);max-width:68ch}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--cream)}
+footer{background:#0a2120;padding:0 max(5vw,20px) 40px;font-size:15px;color:var(--mist)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;padding-top:26px}
+
+@media(max-width:860px){
+ .music .in,.themes .in,.ask .in,.steps{grid-template-columns:minmax(0,1fr)}
+ .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .desk{min-height:100svh}
+ .grid{grid-template-columns:minmax(0,1fr);gap:44px}
+ .dock a{width:68px}
+ .shot{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:940px){.bar{display:none}}
+@media(max-width:740px){.desk{padding-top:408px}}
+</style>
+<link rel="stylesheet" href="notch.css">
+</head>
+<body>
+
+<div class="notch open" id="notch" role="region" aria-label="TopEdge, working demo">
+  <button class="pill" id="pill" aria-label="Open TopEdge"></button>
+  <div class="full" id="full">
+    <div class="top"><b id="title"></b><span id="sub" role="status"></span><span class="now"><span data-t="date"></span><b data-t="time"></b></span></div>
+    <div class="page" id="page"></div>
+    <div class="nav"><button class="arrow" data-step="-1" aria-label="Previous page">‹</button><div class="icons" id="icons"></div><button class="arrow" data-step="1" aria-label="Next page">›</button></div>
+  </div>
+</div>
+<div class="dim" id="dim"></div>
+
+<header class="desk" id="top">
+  <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ee8f74"/><stop offset=".62" stop-color="#ffd9a6"/></linearGradient>
+      <linearGradient id="h1" x2="0" y2="1"><stop stop-color="#e99b80"/><stop offset="1" stop-color="#d98678"/></linearGradient>
+      <linearGradient id="h2" x2="0" y2="1"><stop stop-color="#a8686b"/><stop offset="1" stop-color="#7c5561"/></linearGradient>
+      <linearGradient id="h3" x2="0" y2="1"><stop stop-color="#4a5560"/><stop offset="1" stop-color="#28494d"/></linearGradient>
+      <linearGradient id="h4" x2="0" y2="1"><stop stop-color="#1b4542"/><stop offset=".6" stop-color="#0f2c2b"/></linearGradient>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+    <circle cx="1130" cy="330" r="150" fill="#ffe6bd" opacity=".45"/><circle cx="1130" cy="330" r="86" fill="#fff3d8"/>
+    <g fill="#fff0dc" opacity=".7"><path d="M60 236c30-4 34-26 66-26 26 0 34 16 56 16 20 0 30 10 58 10z"/><path d="M1236 178c24-2 30-20 54-20 22 0 28 13 46 13s26 7 48 7z"/></g>
+    <path fill="url(#h1)" d="M0 430C110 380 170 330 250 330c90 0 140 90 250 90 120 0 170-110 290-110 110 0 160 100 270 100 130 0 200-90 380-60v550H0z"/>
+    <path fill="#f6b592" opacity=".55" d="M250 330c-42 28-60 74-150 118 90-20 140-62 168-116zM790 310c-46 34-72 76-160 116 100-20 160-66 182-114z"/>
+    <path fill="url(#h2)" d="M0 500c120-60 200-20 320 10 140 34 210-60 350-60 150 0 220 80 360 70 150-10 230-80 410-60v440H0z"/>
+    <path fill="url(#h3)" d="M0 590c160-70 280-10 420-6 170 6 240-74 400-66 180 10 260 84 400 66 90-12 150-40 220-40v356H0z"/>
+    <path fill="#6d7a78" opacity=".35" d="M820 518c-90 40-150 70-300 78 140 10 250-14 330-76z"/>
+    <path fill="url(#h4)" d="M0 640c200-50 380 0 620-8 260-8 420-70 820 0v268H0z"/>
+    <g id="trees" fill="#0c2625"><path d="M70 660l26-92 26 92zM112 664l34-126 34 126zM168 662l22-78 22 78zM1240 652l30-112 30 112zM1290 656l24-84 24 84zM1328 660l38-136 38 136z"/></g>
+    <path fill="#2b5a51" d="M146 538l34 126h-20zM1270 540l30 112h-18zM1366 524l38 136h-22z" opacity=".7"/>
+  </svg>
+
+  <div class="bar"><span><i class="mark"></i>TopEdge</span><span id="clock">09:41</span></div>
+
+  <div class="hello">
+    <h1>A notch and a dock for Windows</h1>
+    <p class="lead">TopEdge puts your music, calendar, tasks and timers at the top edge of the screen. Move the mouse up and they open.</p>
+    <a class="btn dl" href="#install"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.500 14.500 9M4 17h12"/></svg>Download for Windows</a>
+    <p class="fine">Free. Version 0.9.1, 79 MB. Windows 10 and 11.</p>
+  </div>
+
+  <nav class="dock" aria-label="Page sections">
+    <a href="#music"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#ef6f55"/><path d="M14 24V12l11-2v12" fill="none" stroke="#fff" stroke-width="2.600"/><circle cx="11.500" cy="24" r="3" fill="#fff"/><circle cx="22.500" cy="22" r="3" fill="#fff"/></svg>Music</a>
+    <a href="#day"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#fff"/><path d="M0 10A10 10 0 0 1 10 0h16a10 10 0 0 1 10 10v1H0z" fill="#e5484d"/><g fill="#33383d"><circle cx="11" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="25" cy="18" r="2"/><circle cx="11" cy="26" r="2"/></g><circle cx="18" cy="26" r="3.200" fill="#34c759"/></svg>Pages</a>
+    <a href="#themes"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#28303f"/><circle cx="14" cy="15" r="6" fill="#ff9f5a"/><circle cx="22" cy="15" r="6" fill="#5ec8ff" opacity=".9"/><circle cx="18" cy="22" r="6" fill="#d47bff" opacity=".9"/></svg>Themes</a>
+    <a href="#install"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#2fc458"/><path d="M18 9v12M12.500 16.500 18 22l5.500-5.500M11 27h14" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</a>
+  </nav>
+</header>
+
+<main>
+<section class="band music" id="music"><div class="in">
+  <div>
+    <h2>Your song, spinning at the top of the screen</h2>
+    <p class="lead">Whatever plays in your music app or browser shows up here, with lyrics that follow along when they can be found. Pick a turntable or a cassette whose reels wind down as the song goes.</p>
+    <div class="pick" id="player"><button aria-pressed="true" data-i="music">Record</button><button aria-pressed="false" data-i="cassette">Cassette</button></div>
+  </div>
+  <div class="shot"><img id="deck" src="img/music.webp" width="1196" height="616" alt="Now playing page with a record player, song controls and lyrics" loading="lazy"></div>
+</div></section>
+
+<section class="band day" id="day"><div class="in">
+  <div class="head"><h2>One place for the rest of your day</h2><p class="lead">Twelve pages live in the notch. Keep the ones you use, hide the others, and put them in your own order.</p></div>
+  <div class="grid">
+    <div><div class="shot"><img src="img/calendar.webp" width="1196" height="616" alt="Calendar page with a month view and upcoming events" loading="lazy"></div><h3>Type “Dentist 3pm” and it's booked</h3><p>Add events in plain words, or link your Google or Outlook calendar with its private address.</p></div>
+    <div><div class="shot"><img src="img/focus.webp" width="1196" height="616" alt="Focus page with an orange pomodoro timer" loading="lazy"></div><h3>Work in rounds</h3><p>Pomodoro, a plain timer and a stopwatch. The time left stays visible in the closed notch.</p></div>
+    <div><div class="shot"><img src="img/water.webp" width="1196" height="616" alt="Water page showing 62 percent of the daily goal" loading="lazy"></div><h3>Drink some water</h3><p>Log a glass with one click and get a nudge every two hours through the day.</p></div>
+    <div><div class="shot"><img src="img/money.webp" width="1196" height="616" alt="Money page with a monthly balance and recent spending" loading="lazy"></div><h3>Know where the money went</h3><p>Write “Lunch 450” and TopEdge sorts it, then keeps the month's balance for you.</p></div>
+  </div>
+  <ul class="more">
+    <li><h3>File shelf</h3><p>Drop files on the notch and drag them out when you need them.</p></li>
+    <li><h3>Phone transfer</h3><p>Scan a code and send files both ways over your own Wi-Fi.</p></li>
+    <li><h3>Prayer times</h3><p>A countdown to the next prayer, with an optional adhan.</p></li>
+    <li><h3>Four languages</h3><p>English, <span lang="ur">اردو</span>, <span lang="ar">العربية</span> and Español.</p></li>
+  </ul>
+</div></section>
+
+<section class="band desktop"><div class="in">
+  <h2>A glass dock for the bottom edge</h2>
+  <p class="lead">Pinned apps, live window previews, a clock, battery and system meters. Add widgets to the desktop behind your windows.</p>
+  <img class="real" src="img/dock.webp" width="1544" height="218" alt="The TopEdge dock in crystal glass with apps, a dot-matrix clock, battery and memory meters" loading="lazy">
+  <div class="wid"><img src="img/w-analog.webp" width="492" height="528" alt="Analog clock widget" loading="lazy"><img src="img/w-month.webp" width="632" height="564" alt="Month calendar widget" loading="lazy"><img src="img/w-battery.webp" width="440" height="470" alt="Battery widget" loading="lazy"><img src="img/w-date.webp" width="460" height="414" alt="Date widget" loading="lazy"></div>
+</div></section>
+
+<section class="band themes" id="themes"><div class="in">
+  <div><h2>Nine looks, light and dark</h2><p class="lead">A theme changes the notch, the Control Center and the widgets together. Try one.</p><div class="sw" id="sw"></div></div>
+  <div class="shot"><img id="look" src="img/theme-ember.webp" width="1196" height="616" alt="TopEdge in the Ember theme" loading="lazy"></div>
+</div></section>
+
+<section class="band" id="install"><div class="in">
+  <h2>Install it in about a minute</h2>
+  <ol class="steps">
+    <li><div class="pic"><svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><path d="M14 44a12 12 0 0 1 12-12h38l14 16h66a12 12 0 0 1 12 12v78a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z" fill="#e9a23b"/><path d="M14 66h142v72a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z" fill="#ffc862"/><path d="M78 66h14v12H78zm0 24h14v12H78zm0 24h14v12H78z" fill="#8a5a14"/><path d="M85 78h14v12H85zm0 24h14v12H85z" fill="#8a5a14"/><path d="M14 66h142v5H14z" fill="#ffe1a3"/></svg></div><h3>Download and open the zip</h3><p>Then double-click <b>TopEdge-Setup.exe</b> inside it.</p></li>
+    <li><div class="pic"><div class="win blue"><b>Windows protected your PC</b>If you see this, choose <u>More info</u>, then Run anyway.<div class="r"><span>Run anyway</span></div></div></div><h3>Get past the Windows warning</h3><p>It appears because TopEdge isn't signed with a paid certificate. Only continue if you downloaded it from this page.</p></li>
+    <li><div class="pic"><div class="win dark"><b>TopEdge</b>A notch and dock for Windows<div class="sw2">Start with Windows</div><div class="r"><span>Cancel</span><span class="go">Install</span></div></div></div><h3>Choose Install</h3><p>TopEdge starts at once. Move your mouse to the top middle of the screen to open it.</p></li>
+  </ol>
+  <div class="need"><a class="btn dl" href="#install">Download for Windows</a><p>Needs 64-bit Windows 10 (version 2004) or Windows 11. No admin password and nothing else to download.</p></div>
+</div></section>
+
+<section class="band ask"><div class="in">
+  <h2>Before you install</h2>
+  <div>
+    <details open><summary>Does TopEdge collect my data?</summary><p>There is no account and no tracking. Your tasks, notes, spending and settings are saved on your own PC. TopEdge does go online for some features: ip-api.com finds your approximate area from your internet address, Open-Meteo supplies the weather, Aladhan the prayer times, and LRCLIB the lyrics for the song that's playing.</p></details>
+    <details><summary>Where do questions on the Ask page go?</summary><p>Commands such as “volume 40” run on your PC. If you add your own Claude sign-in or API key, other questions are sent to Anthropic, which charges you for use. You can switch this off in Settings.</p></details>
+    <details><summary>Can I use the notch without the dock?</summary><p>Yes. Press Ctrl+Alt+D to hide the dock, and again to bring it back. The same switch is in Settings.</p></details>
+    <details><summary>How do I remove it?</summary><p>Open Windows Settings, then Apps, find TopEdge and choose Uninstall. You'll be asked whether to keep your tasks and settings.</p></details>
+    <details><summary>How can I check the download is genuine?</summary><p>Compare the zip's SHA-256 with this one:<br><code>c6d303bc25304569bfd775232568fde383b75f1a8cc4a6ad589e722853ca9297</code></p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in"><span>TopEdge, made by Muhammad Dawood</span><span>The demo and pictures use sample data. What you enter stays in this tab.</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+  // The only line to change when the download moves
+  const DOWNLOAD = 'https://github.com/MuhammadDawood149/topedge-website/releases/latest/download/TopEdge-Setup.zip';
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('.dl').forEach(a => a.href = DOWNLOAD);
+
+  // A row of buttons that swaps one screenshot
+  const picker = (box, img, alt) => box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    img.src = `img/${b.dataset.i}.webp`;
+    img.alt = alt(b.textContent);
+  });
+
+  $('sw').innerHTML = [['Ember', '#8a2c1c,#5a3a0c'], ['Aurora', '#40309a,#05605c'], ['DeepSea', '#05479a,#045a62'], ['Orchid', '#6a2190,#6a2145'], ['Forest', '#12572f,#3c4f1f'], ['Midnight', '#14163a,#000'], ['Graphite', '#4c3f27,#1c1c1a'], ['Paper', '#ffcbb2,#f5e3a8'], ['Frost', '#a9d3ff,#dccfff']]
+    .map(([n, c], k) => `<button data-i="theme-${n.toLowerCase()}" aria-pressed="${!k}"><i style="background:linear-gradient(135deg,${c})"></i>${n.replace('DeepSea', 'Deep Sea')}</button>`).join('');
+
+  picker($('player'), $('deck'), n => `Now playing page in the ${n} look`);
+  picker($('sw'), $('look'), n => `TopEdge in the ${n} theme`);
+
+  const tick = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  tick();
+  setInterval(tick, 10000);
+}
+</script>
+<script src="notch.js"></script>
+</body>
+</html>
