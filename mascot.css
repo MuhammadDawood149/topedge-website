@@ -1,0 +1,55 @@
+/* Nook, the TopEdge mascot. mascot.js moves .nook; .nook-home is the spot by the dock */
+.nook-home{position:absolute;left:calc(100% + 16px);bottom:0;width:92px;height:88px}
+.nook{--b:#f28d69;--d:#d9694c;--l:#ffc3a3;--f:#b9523c;position:fixed;left:0;top:0;width:84px;height:80px;margin:-40px 0 0 -42px;z-index:19;pointer-events:none;will-change:transform}
+.nook svg{width:100%;height:100%;overflow:visible;display:block}
+.nook .b{fill:var(--b)}.nook .d{fill:var(--d)}.nook .l{fill:var(--l)}.nook .f{fill:var(--f)}.nook .limb{fill:none;stroke:var(--d);stroke-width:10;stroke-linecap:round}
+.nook .b,.nook .d,.nook .l,.nook .f,.nook .limb{transition:fill .4s,stroke .4s}
+.nook g,.nook ellipse,.nook path{transform-box:fill-box}
+.nook .all{transform-origin:50% 100%;animation:n-breathe 3.6s ease-in-out infinite}
+.nook .eyes{transform-origin:50% 50%;animation:n-blink 5.2s infinite}
+.nook .pup{transition:transform .12s ease-out}
+.nook .al,.nook .ar{transform-origin:50% 0;transition:transform .25s}
+.nook :is(.phones,.glass,.specs,.shut,.zz,.open-mouth,.prop,.stars,.hearts,.dz){display:none}
+.nook.hi .ar{animation:n-wave .5s ease-in-out infinite alternate}
+.nook.hop .all{animation:n-hop .55s cubic-bezier(.3,.7,.4,1) 2}
+.nook.tap .all{animation:n-tap .28s ease-out}
+.nook:is(.hop,.held,.fall) .open-mouth{display:block}.nook:is(.hop,.held,.fall) .smile{display:none}
+.nook:is(.held,.fall) .al{transform:rotate(150deg)}.nook:is(.held,.fall) .ar{transform:rotate(-150deg)}
+.nook.held .all{animation:n-dangle .5s ease-in-out infinite alternate;transform-origin:50% 0}
+.nook.fly .prop{display:block}.nook.fly .blade{transform-origin:50% 50%;animation:n-prop .16s linear infinite}
+.nook.fly .f{animation:n-kick .3s ease-in-out infinite alternate}.nook.fly .f+.f{animation-direction:alternate-reverse}
+.nook.music .all{animation:n-sway .9s ease-in-out infinite alternate}
+.nook.music .phones,.nook:is(.focus,.read) .specs,.nook.drink .glass,.nook.sleep :is(.shut,.zz),.nook.dizzy :is(.dz,.stars),.nook.love :is(.shut,.hearts){display:block}
+.nook.fly .phones{display:none}
+.nook.drink .ar{animation:none;transform:rotate(-135deg)}
+.nook:is(.sleep,.dizzy,.love) .eyes{display:none}
+.nook.sleep .all{animation-duration:5.5s}
+.nook.dizzy .all{animation:n-sway .35s ease-in-out infinite alternate}
+.nook.stars-in .stars,.nook .stars{transform-origin:50% 50%;animation:n-orbit 1.1s linear infinite}
+.nook .zz{animation:n-zz 2.8s ease-in-out infinite}.nook .hearts{animation:n-zz 1.3s ease-out infinite}
+@keyframes n-breathe{50%{transform:scale(1.02,.975)}}
+@keyframes n-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes n-wave{from{transform:rotate(-105deg)}to{transform:rotate(-150deg)}}
+@keyframes n-hop{0%,100%{transform:scale(1.07,.9)}45%{transform:translateY(-22px) scale(.96,1.05)}}
+@keyframes n-tap{50%{transform:scale(1.08,.86)}}
+@keyframes n-dangle{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes n-kick{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+@keyframes n-prop{50%{transform:scaleX(.15)}}
+@keyframes n-sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes n-orbit{from{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+@keyframes n-zz{from{opacity:0;transform:translate(-4px,6px)}40%{opacity:1}to{opacity:0;transform:translate(5px,-9px)}}
+.nook .say{position:absolute;bottom:calc(100% + 14px);left:50%;width:max-content;max-width:210px;transform:translateX(-50%);padding:9px 13px;border-radius:16px;background:#fff4e6;color:#2a1417;font-size:15px;font-weight:500;line-height:1.35;box-shadow:0 12px 26px -10px #000a,0 0 0 1px #2a141714;opacity:0;transition:opacity .2s}
+.nook .say::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-5px;width:12px;height:12px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.nook.talk .say{opacity:1}
+.nook.atl .say{left:0;transform:none}.nook.atl .say::after{left:34px}
+.nook.atr .say{left:auto;right:0;transform:none}.nook.atr .say::after{left:auto;right:34px}
+.nook.att .say{bottom:auto;top:calc(100% + 12px)}.nook.att .say::after{bottom:auto;top:-5px}
+@media(max-width:830px){
+ .hello{padding-bottom:58px!important}
+ .nook-home{width:64px;height:61px;left:auto;right:16px;bottom:calc(100% - 5px)}
+ .nook{width:64px;height:61px;margin:-30px 0 0 -32px}
+ /* by the dock there is only room beside him */
+ .nook.home .say{left:auto;right:calc(100% + 9px);bottom:3px;top:auto;max-width:212px;padding:7px 12px;font-size:14px;transform:none}
+ .nook.home .say::after{left:auto;right:-5px;top:auto;bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.nook,.nook *{animation:none!important}}

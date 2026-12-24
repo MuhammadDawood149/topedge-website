@@ -158,6 +158,8 @@ function paint() {
     at: mmss(S.at), focus: focusTime(), prayer: mmss(nextPrayer().s),
   };
   for (const el of all('[data-t]')) if (el.textContent !== T[el.dataset.t]) el.textContent = T[el.dataset.t];
+  const mood = S.playing ? 'music' : running() ? 'focus' : ''; // the mascot watches this
+  if (notch.dataset.mood !== mood) notch.dataset.mood = mood;
   const bar = body.querySelector('[data-w=song]'); if (bar) bar.style.width = S.at / SONGS[S.song][2] * 100 + '%';
   all('.ly p', body).forEach((p, i) => p.classList.toggle('on', i === lyric()));
   const pill = notice ? `<span style="margin:auto;overflow:hidden;text-overflow:ellipsis">${esc(notice)}</span>`
@@ -206,7 +208,7 @@ function command(q) {
   if ((m = q.match(/^theme\s+(.+)/i))) { const t = Object.keys(THEMES).find(k => k.toLowerCase().replace(' ', '') === m[1].toLowerCase().replace(/\s/g, '')); if (t) { theme(t); return `${t} it is.`; } return `Themes: ${Object.keys(THEMES).join(', ')}.`; }
   if ((m = q.match(/^remind me to\s+(.+)/i))) { const r = addReminder(m[1]); return r ? `I'll remind you at ${hm(new Date(r.at))}.` : 'When? Try “remind me to call home in 10 min”.'; }
   if ((m = q.match(/^volume\s+(\d{1,3})/i))) { S.sound = Math.min(100, +m[1]); return `Volume is at ${S.sound}%.`; }
-  if (/\bwater\b/i.test(q)) { S.water.push(250); return `Logged 250 ml. ${S.water.reduce((a, b) => a + b, 0)} ml so far today.`; }
+  if (/\bwater\b/i.test(q)) { S.water.push(250); tell('drink'); return `Logged 250 ml. ${S.water.reduce((a, b) => a + b, 0)} ml so far today.`; }
   if (/^(play|pause)\b/i.test(q)) { S.playing = /^play/i.test(q); return S.playing ? `Playing ${SONGS[S.song][0]}.` : 'Paused.'; }
   if ((m = q.match(/^([\d.]+)\s*%\s*of\s*([\d.,]+)$/i))) return String(+(m[1] * m[2].replace(/,/g, '') / 100).toFixed(4));
   if ((m = q.match(/^(-?[\d.]+)\s*([-+*x×/÷])\s*(-?[\d.]+)$/i))) { const a = +m[1], b = +m[3], r = { '+': a + b, '-': a - b, '*': a * b, x: a * b, X: a * b, '×': a * b, '/': a / b, '÷': a / b }[m[2]]; return Number.isFinite(r) ? String(+r.toFixed(6)) : "That doesn't work out to a number."; }
@@ -240,7 +242,8 @@ const DO = {
 };
 const sum = a => a.reduce((x, y) => x + y, 0);
 function pause() { if (S.end) { S.left = Math.max(0, (S.end - Date.now()) / 1000); S.end = 0; } if (S.swFrom) { S.sw = swNow(); S.swFrom = 0; } }
-function addFiles(list) { S.files.push(...[...list].map(f => ({ n: f.name, s: f.size }))); S.page = 'shelf'; render(); }
+const tell = what => document.dispatchEvent(new CustomEvent('topedge', { detail: what }));
+function addFiles(list) { if (list.length) tell('file'); S.files.push(...[...list].map(f => ({ n: f.name, s: f.size }))); S.page = 'shelf'; render(); }
 
 function theme(name) {
   S.theme = name;
@@ -267,6 +270,7 @@ notch.addEventListener('click', e => {
   const a = b.dataset.do; if (!a) return;
   if (a === 'say') return say(b.dataset.i);
   DO[a](b.dataset.i, e, b);
+  if (a === 'drink' || a === 'tick' && S.tasks[b.dataset.i].done) tell(a);
   const again = `[data-do="${a}"]` + (b.dataset.i ? `[data-i="${CSS.escape(b.dataset.i)}"]` : '');
   render(); body.querySelector(again)?.focus({ preventScroll: true });
 });
@@ -274,7 +278,7 @@ notch.addEventListener('submit', e => {
   e.preventDefault();
   const k = e.target.dataset.form, inp = e.target.querySelector('input'), v = inp.value.trim(); if (!v) return;
   if (k === 'ask') return say(v);
-  if (FORM[k](v) !== false) render('in-' + k);
+  if (FORM[k](v) !== false) { render('in-' + k); tell(k); }
 });
 notch.addEventListener('input', e => {
   const k = e.target.dataset.range; if (!k) return;
