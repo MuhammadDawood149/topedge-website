@@ -44,6 +44,7 @@
 .nook.atl .say{left:0;transform:none}.nook.atl .say::after{left:34px}
 .nook.atr .say{left:auto;right:0;transform:none}.nook.atr .say::after{left:auto;right:34px}
 .nook.att .say{bottom:auto;top:calc(100% + 12px)}.nook.att .say::after{bottom:auto;top:-5px}
+@media(min-width:831px){.nook.home:not(.atr) .say{left:14px;transform:none}.nook.home:not(.atr) .say::after{left:26px}}
 @media(max-width:830px){
  .hello{padding-bottom:58px!important}
  .nook-home{width:64px;height:61px;left:auto;right:16px;bottom:calc(100% - 5px)}

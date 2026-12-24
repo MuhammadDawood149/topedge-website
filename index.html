@@ -8,7 +8,7 @@
 <meta property="og:title" content="TopEdge for Windows">
 <meta property="og:description" content="A notch and a dock for your PC. Free to download.">
 <meta name="theme-color" content="#f3a27c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M8 6h16v2a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z' fill='%2334d15b'/%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,8 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .land{position:absolute;inset:0;width:100%;height:100%}
 .bar{position:absolute;inset:0 0 auto;height:46px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;color:#3b1a1c;font-weight:600;font-size:15px}
 .bar span{display:flex;align-items:center;gap:9px}
-.mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(#111 0 0);position:relative}
-.mark::after{content:"";position:absolute;left:5px;right:5px;top:4px;height:4px;border-radius:0 0 3px 3px;background:var(--green)}
+.mark{width:24px;height:24px;background:url(icon.svg) center/contain}
 .hello{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:36px 20px 20px}
 .hello .lead{margin:12px 0 20px}
 .fine{font-size:15px;color:var(--mist);margin-top:14px}
@@ -107,11 +106,26 @@ summary::after{content:"";position:absolute;right:8px;top:28px;width:9px;height:
 [open] summary::after{transform:translateY(5px) rotate(225deg)}
 details p{padding:0 40px 22px 0;color:var(--mist);max-width:68ch}
 code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--cream)}
+/* Feedback */
+.feed{background:var(--cream);color:#2a1417}
+.feed .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px clamp(32px,5vw,72px)}
+.feed form{display:grid;justify-items:start;gap:12px}
+.feed fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:10px}
+.feed legend,.feed form>label{font-weight:600;padding:0;margin-bottom:10px}
+.feed form>label{margin-bottom:0}
+.feed fieldset label{cursor:pointer}
+.feed fieldset input{position:absolute;opacity:0}
+.feed fieldset span{display:block;padding:9px 18px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #2a141759;font-weight:600}
+.feed fieldset input:checked+span{background:#2a1417;color:var(--cream)}
+.feed fieldset input:focus-visible+span{outline:3px solid #b3372a;outline-offset:3px}
+.feed textarea{width:100%;font:inherit;color:inherit;padding:14px 16px;border:1.5px solid #2a141759;border-radius:18px;background:#fff;resize:vertical}
+.feed .btn{border:0}.feed .err{color:#a3221a;font-weight:600}.feed .err:empty{display:none}
+.feed .note{font-size:15px;max-width:60ch}
 footer{background:#0a2120;padding:0 max(5vw,20px) 40px;font-size:15px;color:var(--mist)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;padding-top:26px}
 
 @media(max-width:860px){
- .music .in,.themes .in,.ask .in,.steps{grid-template-columns:minmax(0,1fr)}
+ .music .in,.themes .in,.ask .in,.feed .in,.steps{grid-template-columns:minmax(0,1fr)}
  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
@@ -165,9 +179,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
 
   <div class="hello">
     <h1>A notch and a dock for Windows</h1>
-    <p class="lead">TopEdge puts your music, calendar, tasks and timers at the top edge of the screen. Move the mouse up and they open.</p>
+    <p class="lead">TopEdge puts your music, calendar, tasks and timers at the top edge of the screen. Point at the notch and they open.</p>
     <a class="btn dl" href="#install"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.500 14.500 9M4 17h12"/></svg>Download for Windows</a>
-    <p class="fine">Free. Version 0.9.1, 79 MB. Windows 10 and 11.</p>
+    <p class="fine">Free. Version 0.9.2, 77 MB. Windows 10 and 11. <a href="#new">See what's new</a></p>
   </div>
 
   <nav class="dock" aria-label="Page sections">
@@ -206,13 +220,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
 
 <section class="band desktop"><div class="in">
   <h2>A glass dock for the bottom edge</h2>
-  <p class="lead">Pinned apps, live window previews, a clock, battery and system meters. Add widgets to the desktop behind your windows.</p>
+  <p class="lead">Pinned apps, live window previews, a clock, battery and system meters. Pick from four designs, down to a small circle that builds the whole dock when you point at it. Add widgets to the desktop behind your windows.</p>
   <img class="real" src="img/dock.webp" width="1544" height="218" alt="The TopEdge dock in crystal glass with apps, a dot-matrix clock, battery and memory meters" loading="lazy">
   <div class="wid"><img src="img/w-analog.webp" width="492" height="528" alt="Analog clock widget" loading="lazy"><img src="img/w-month.webp" width="632" height="564" alt="Month calendar widget" loading="lazy"><img src="img/w-battery.webp" width="440" height="470" alt="Battery widget" loading="lazy"><img src="img/w-date.webp" width="460" height="414" alt="Date widget" loading="lazy"></div>
 </div></section>
 
 <section class="band themes" id="themes"><div class="in">
-  <div><h2>Nine looks, light and dark</h2><p class="lead">A theme changes the notch, the Control Center and the widgets together. Try one.</p><div class="sw" id="sw"></div></div>
+  <div><h2>Ten looks, light, dark and glass</h2><p class="lead">A theme changes the notch, the Control Center and the widgets together. Try one.</p><div class="sw" id="sw"></div></div>
   <div class="shot"><img id="look" src="img/theme-ember.webp" width="1196" height="616" alt="TopEdge in the Ember theme" loading="lazy"></div>
 </div></section>
 
@@ -221,7 +235,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
   <ol class="steps">
     <li><div class="pic"><svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><path d="M14 44a12 12 0 0 1 12-12h38l14 16h66a12 12 0 0 1 12 12v78a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z" fill="#e9a23b"/><path d="M14 66h142v72a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z" fill="#ffc862"/><path d="M78 66h14v12H78zm0 24h14v12H78zm0 24h14v12H78z" fill="#8a5a14"/><path d="M85 78h14v12H85zm0 24h14v12H85z" fill="#8a5a14"/><path d="M14 66h142v5H14z" fill="#ffe1a3"/></svg></div><h3>Download and open the zip</h3><p>Then double-click <b>TopEdge-Setup.exe</b> inside it.</p></li>
     <li><div class="pic"><div class="win blue"><b>Windows protected your PC</b>If you see this, choose <u>More info</u>, then Run anyway.<div class="r"><span>Run anyway</span></div></div></div><h3>Get past the Windows warning</h3><p>It appears because TopEdge isn't signed with a paid certificate. Only continue if you downloaded it from this page.</p></li>
-    <li><div class="pic"><div class="win dark"><b>TopEdge</b>A notch and dock for Windows<div class="sw2">Start with Windows</div><div class="r"><span>Cancel</span><span class="go">Install</span></div></div></div><h3>Choose Install</h3><p>TopEdge starts at once. Move your mouse to the top middle of the screen to open it.</p></li>
+    <li><div class="pic"><div class="win dark"><b>TopEdge</b>A notch and dock for Windows<div class="sw2">Start with Windows</div><div class="r"><span>Cancel</span><span class="go">Install</span></div></div></div><h3>Choose Install</h3><p>TopEdge starts at once. Point at the top middle of the screen to open it, or click there while a window is open.</p></li>
   </ol>
   <div class="need"><a class="btn dl" href="#install">Download for Windows</a><p>Needs 64-bit Windows 10 (version 2004) or Windows 11. No admin password and nothing else to download.</p></div>
 </div></section>
@@ -229,16 +243,34 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
 <section class="band ask"><div class="in">
   <div><h2>Before you install</h2></div>
   <div>
-    <details open><summary>Does TopEdge collect my data?</summary><p>There is no account and no tracking. Your tasks, notes, spending and settings are saved on your own PC. TopEdge does go online for some features: ip-api.com finds your approximate area from your internet address, Open-Meteo supplies the weather, Aladhan the prayer times, and LRCLIB the lyrics for the song that's playing.</p></details>
+    <details id="new"><summary>What's new in version 0.9.2?</summary><p>A new icon, a Glass theme and a dock that can rest as a small circle. Wi-Fi, Bluetooth and sound can be changed from the Control Center. The notch shrinks while you work in a window and opens with a click. Rest the pointer on it for a moment and it slides up, so you can reach a tab behind it. Settings has a search box, charging shows at once, and weather and prayer times use your real location.</p></details>
+    <details><summary>I already have TopEdge. How do I get the new version?</summary><p>Download it here, open TopEdge-Setup.exe and choose Update. Your tasks and settings stay. From version 0.9.2 on, TopEdge tells you in the notch when a new version is out.</p></details>
+    <details open><summary>Does TopEdge collect my data?</summary><p>There is no account and no tracking. Your tasks, notes, spending and settings are saved on your own PC. TopEdge does go online for some features: for weather and prayer times it asks Windows for your location, rounds it to about a kilometre and gets the town's name from BigDataCloud. If Windows location is off, ip-api.com guesses your area from your internet address instead. Open-Meteo supplies the weather, Aladhan the prayer times, and LRCLIB the lyrics for the song that's playing. Once a day it asks GitHub whether a newer TopEdge is out, which you can switch off in Settings.</p></details>
     <details><summary>Where do questions on the Ask page go?</summary><p>Commands such as “volume 40” run on your PC. If you add your own Claude sign-in or API key, other questions are sent to Anthropic, which charges you for use. You can switch this off in Settings.</p></details>
     <details><summary>Can I use the notch without the dock?</summary><p>Yes. Press Ctrl+Alt+D to hide the dock, and again to bring it back. The same switch is in Settings.</p></details>
     <details><summary>How do I remove it?</summary><p>Open Windows Settings, then Apps, find TopEdge and choose Uninstall. You'll be asked whether to keep your tasks and settings.</p></details>
-    <details><summary>How can I check the download is genuine?</summary><p>Compare the zip's SHA-256 with this one:<br><code>c6d303bc25304569bfd775232568fde383b75f1a8cc4a6ad589e722853ca9297</code></p></details>
+    <details><summary>How can I check the download is genuine?</summary><p>Compare the zip's SHA-256 with this one:<br><code>abe675aa2d3ff98c4c17ef3067bbd6c38f22283fc11c6467f1e32ddac319a286</code></p></details>
   </div>
+</div></section>
+
+<section class="band feed" id="feedback"><div class="in">
+  <div><h2>Tell me what to fix or add</h2><p class="lead">Found a problem, or miss something? It helps decide what comes next.</p></div>
+  <form id="feed" novalidate>
+    <fieldset><legend>What is it about?</legend>
+      <label><input type="radio" name="kind" value="Idea" checked><span>An idea</span></label>
+      <label><input type="radio" name="kind" value="Problem"><span>A problem</span></label>
+      <label><input type="radio" name="kind" value="Other"><span>Something else</span></label>
+    </fieldset>
+    <label for="msg">Your message</label>
+    <textarea id="msg" rows="5" maxlength="1500" aria-describedby="msgErr msgNote"></textarea>
+    <p id="msgErr" class="err" role="alert"></p>
+    <button class="btn" type="submit">Continue on GitHub</button>
+    <p id="msgNote" class="note">GitHub opens with your message filled in, and you press Create there. It needs a free GitHub account, and the message is public, so leave out private details.</p>
+  </form>
 </div></section>
 </main>
 
-<footer><div class="in"><span>TopEdge, made by Muhammad Dawood</span><span>The demo and pictures use sample data. What you enter stays in this tab.</span><a href="#top">Back to top</a></div></footer>
+<footer><div class="in"><span>TopEdge, made by Muhammad Dawood</span><span>The demo and pictures use sample data. What you enter stays in this tab.</span><a href="#feedback">Feedback</a><a href="#top">Back to top</a></div></footer>
 
 <script>
 {
@@ -256,11 +288,27 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
     img.alt = alt(b.textContent);
   });
 
-  $('sw').innerHTML = [['Ember', '#8a2c1c,#5a3a0c'], ['Aurora', '#40309a,#05605c'], ['DeepSea', '#05479a,#045a62'], ['Orchid', '#6a2190,#6a2145'], ['Forest', '#12572f,#3c4f1f'], ['Midnight', '#14163a,#000'], ['Graphite', '#4c3f27,#1c1c1a'], ['Paper', '#ffcbb2,#f5e3a8'], ['Frost', '#a9d3ff,#dccfff']]
+  $('sw').innerHTML = [['Ember', '#8a2c1c,#5a3a0c'], ['Glass', '#7a55c4,#ffb07a'], ['Aurora', '#40309a,#05605c'], ['DeepSea', '#05479a,#045a62'], ['Orchid', '#6a2190,#6a2145'], ['Forest', '#12572f,#3c4f1f'], ['Midnight', '#14163a,#000'], ['Graphite', '#4c3f27,#1c1c1a'], ['Paper', '#ffcbb2,#f5e3a8'], ['Frost', '#a9d3ff,#dccfff']]
     .map(([n, c], k) => `<button data-i="theme-${n.toLowerCase()}" aria-pressed="${!k}"><i style="background:linear-gradient(135deg,${c})"></i>${n.replace('DeepSea', 'Deep Sea')}</button>`).join('');
 
   picker($('player'), $('deck'), n => `Now playing page in the ${n} look`);
   picker($('sw'), $('look'), n => `TopEdge in the ${n} theme`);
+
+  // "What's new" opens its answer
+  const openNew = () => { if (location.hash === '#new') $('new').open = true; };
+  addEventListener('hashchange', openNew);
+  document.querySelector('a[href="#new"]').addEventListener('click', () => $('new').open = true);
+  openNew();
+
+  // Feedback: the site has no server, so it becomes a ready-filled post on GitHub
+  $('msg').addEventListener('input', () => $('msgErr').textContent = '');
+  $('feed').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('msg').value.trim();
+    if (!text) { $('msgErr').textContent = 'Write your message first'; $('msg').focus(); return; }
+    const first = text.split('\n')[0], title = `${new FormData(e.target).get('kind')}: ${first.length > 70 ? first.slice(0, 69) + '…' : first}`;
+    open('https://github.com/MuhammadDawood149/topedge-website/issues/new?' + new URLSearchParams({ title, body: text }), '_blank', 'noopener');
+  });
 
   const tick = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   tick();

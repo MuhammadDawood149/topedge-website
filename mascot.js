@@ -149,7 +149,7 @@ let tip = 0;
 function poke() { act('hop', 1100); say(TIPS[tip++ % TIPS.length], 3600); }
 
 // ---- What you do on the page
-const LOOKS = { ember: ['#e8593a', '#b93c22', '#ff9d80', '#8e2c18'], aurora: ['#5fd9b5', '#36a98a', '#b5f5e0', '#25806a'], deepsea: ['#5cb2ee', '#358ac6', '#b4deff', '#2468a0'], orchid: ['#d98be0', '#b061b8', '#f5c6f8', '#874492'], forest: ['#8cc56a', '#639c45', '#c9ecad', '#49772f'], midnight: ['#7a82d6', '#545cb0', '#bcc1fa', '#3d448a'], graphite: ['#b3a58d', '#8c7e67', '#ddd2be', '#6a5e4b'], paper: ['#f6c4a4', '#dc9c78', '#ffe6d6', '#b97a58'], frost: ['#a9cdf7', '#7da8dc', '#e4f1ff', '#5c86b8'] };
+const LOOKS = { glass: ['#a9b4ff', '#7f8ae0', '#e6eaff', '#5a63b4'], ember: ['#e8593a', '#b93c22', '#ff9d80', '#8e2c18'], aurora: ['#5fd9b5', '#36a98a', '#b5f5e0', '#25806a'], deepsea: ['#5cb2ee', '#358ac6', '#b4deff', '#2468a0'], orchid: ['#d98be0', '#b061b8', '#f5c6f8', '#874492'], forest: ['#8cc56a', '#639c45', '#c9ecad', '#49772f'], midnight: ['#7a82d6', '#545cb0', '#bcc1fa', '#3d448a'], graphite: ['#b3a58d', '#8c7e67', '#ddd2be', '#6a5e4b'], paper: ['#f6c4a4', '#dc9c78', '#ffe6d6', '#b97a58'], frost: ['#a9cdf7', '#7da8dc', '#e4f1ff', '#5c86b8'] };
 document.addEventListener('click', e => {
   const s = e.target.closest('#sw button'), look = s && LOOKS[s.dataset.i.slice(6)];
   if (look) { ['--b', '--d', '--l', '--f'].forEach((v, i) => el.style.setProperty(v, look[i])); act('hop', 1100); once('look', 'Do I look good in this?', 15000); }
