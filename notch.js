@@ -30,7 +30,7 @@ const PAGES = [
 const D = ['#ffffff14', '#ffffff26', '#fff'], L = ['#ffffffb8', '#00000014', '#1a1a1a'];
 const THEMES = {
   Midnight: ['#ffc53a', '#10122a,#000 42%,#0b0b0c', ...D, '#a3a3a8', '#34d15b', '#04210c'],
-  Glass: ['#e8dcff', '#2a2350a8,#1f3350a0', ...D, '#e3e3f0', '#8fd3ff', '#08131c'],
+  Glass: ['#e8dcff', '#2a2d44b8,#3a2420b0', ...D, '#dadce2', '#ff8a50', '#1a0c05'],
   Aurora: ['#a9ecd6', '#3b2c91,#10132f 48%,#045a55', ...D, '#b3b5cf', '#5ff0c4', '#06281f'],
   Ember: ['#ffab8c', '#8a2c1c,#2a0f09 50%,#573a0c', ...D, '#d0ada3', '#ff7d4d', '#2b0d03'],
   'Deep Sea': ['#a4d6f7', '#05479a,#061c3a 50%,#045a62', ...D, '#a9bcd4', '#58c1ff', '#03203a'],
@@ -250,7 +250,7 @@ function theme(name) {
   S.theme = name;
   const [, bg, sf, hi, tx, mu, ac, on] = THEMES[name];
   for (const [k, v] of Object.entries({ bg: `linear-gradient(135deg,${bg})`, sf, hi, tx, mu, ac, on, inv: light() ? '#fff' : '#000' })) notch.style.setProperty('--' + k, v);
-  notch.style.backdropFilter = name === 'Glass' ? 'blur(8px) saturate(1.6)' : '';
+  notch.style.backdropFilter = name === 'Glass' ? 'blur(22px) saturate(1.8)' : '';
 }
 
 // Opening and closing: open at the top of the page, a small pill further down
