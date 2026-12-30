@@ -96,6 +96,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .need{display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px;margin-top:56px}
 .need p{max-width:52ch;color:var(--mist)}
 
+/* Ubuntu */
+.linux{background:var(--peach);color:#2a1417}
+.linux .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.linux ol{margin:26px 0 28px;padding-left:22px}
+.linux li{padding-left:6px;margin-top:10px}
+.linux code{display:block;margin-top:6px;padding:12px 16px;border-radius:12px;background:#2a1417;color:var(--cream)}
+.linux .note{font-size:15px;margin-top:16px;max-width:56ch}
+
 /* Questions */
 .ask{background:#0a2120}
 .ask .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px clamp(32px,5vw,72px)}
@@ -125,7 +133,7 @@ footer{background:#0a2120;padding:0 max(5vw,20px) 40px;font-size:15px;color:var(
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;padding-top:26px}
 
 @media(max-width:860px){
- .music .in,.themes .in,.ask .in,.feed .in,.steps{grid-template-columns:minmax(0,1fr)}
+ .music .in,.themes .in,.linux .in,.ask .in,.feed .in,.steps{grid-template-columns:minmax(0,1fr)}
  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
@@ -181,7 +189,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
     <h1>A notch and a dock for Windows</h1>
     <p class="lead">TopEdge puts your music, calendar, tasks and timers at the top edge of the screen. Point at the notch and they open.</p>
     <a class="btn dl" href="#install"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.500 14.500 9M4 17h12"/></svg>Download for Windows</a>
-    <p class="fine">Free. Version 0.9.3, 77 MB. Windows 10 and 11. <a href="#new">See what's new</a></p>
+    <p class="fine">Free. Version 0.9.3, 77 MB. Windows 10 and 11. <a href="#new">See what's new</a>. On Ubuntu? <a href="#linux">Try the beta</a></p>
   </div>
 
   <nav class="dock" aria-label="Page sections">
@@ -240,6 +248,21 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
   <div class="need"><a class="btn dl" href="#install">Download for Windows</a><p>Needs 64-bit Windows 10 (version 2004) or Windows 11. No admin password and nothing else to download.</p></div>
 </div></section>
 
+<section class="band linux" id="linux"><div class="in">
+  <div>
+    <h2>On Ubuntu? Try the beta</h2>
+    <p class="lead">The notch now runs on Ubuntu too, with music, calendar, tasks, water, a focus timer, prayer times and weather. The dock and the other pages are only on Windows for now.</p>
+    <ol>
+      <li>Download the file below.</li>
+      <li>Open a terminal and run <code>sudo apt install ~/Downloads/topedge_0.1.0_amd64.deb</code></li>
+      <li>Open TopEdge from your apps, then point at the top middle of the screen.</li>
+    </ol>
+    <a class="btn" href="https://github.com/MuhammadDawood149/topedge-website/releases/download/linux-v0.1.0-beta/topedge_0.1.0_amd64.deb">Download the Ubuntu beta</a>
+    <p class="note">Version 0.1.0, 32 MB, for 64-bit Ubuntu 24.04. It has only been tested in a virtual Ubuntu so far, not on a real computer, so something may not work on yours. If so, <a href="#feedback">tell me what happened</a>.</p>
+  </div>
+  <div class="shot"><img src="img/ubuntu.webp" width="1196" height="616" alt="TopEdge open at the top of an Ubuntu desktop, showing the time, weather, battery and next prayer" loading="lazy"></div>
+</div></section>
+
 <section class="band ask"><div class="in">
   <div><h2>Before you install</h2></div>
   <div>
@@ -249,7 +272,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30
     <details><summary>Where do questions on the Ask page go?</summary><p>Commands such as “volume 40” run on your PC. If you add your own Claude sign-in or API key, other questions are sent to Anthropic, which charges you for use. You can switch this off in Settings.</p></details>
     <details><summary>Can I use the notch without the dock?</summary><p>Yes. Press Ctrl+Alt+D to hide the dock, and again to bring it back. The same switch is in Settings.</p></details>
     <details><summary>How do I remove it?</summary><p>Open Windows Settings, then Apps, find TopEdge and choose Uninstall. It removes everything TopEdge added to your PC, and you choose whether your tasks and settings go too.</p></details>
-    <details><summary>How can I check the download is genuine?</summary><p>Compare the zip's SHA-256 with this one:<br><code>c975840dcb7a817af5308683b677dbb09a5c8461d217e8b14fdf77b00537227b</code></p></details>
+    <details><summary>What should I know about the Ubuntu beta?</summary><p>It covers Ubuntu's own clock in the middle of the top bar. Right-click the notch to tuck it away, or move it left or right in its settings. It can't tell when a video or game fills the screen, so tuck it away then too. It doesn't update itself yet, so look here for newer versions. It guesses your town from your internet address through ip-api.com until you type it in the settings; searching for a town uses Open-Meteo. To remove it, run <code>sudo apt remove topedge</code></p></details>
+    <details><summary>How can I check the download is genuine?</summary><p>Compare the SHA-256 of the file with this one.<br>Windows zip: <code>c975840dcb7a817af5308683b677dbb09a5c8461d217e8b14fdf77b00537227b</code><br>Ubuntu file: <code>41d9ba214b4176a0541e09f6492d9895007dbc78dbd84b0ccaac775a4f772941</code></p></details>
   </div>
 </div></section>
 
